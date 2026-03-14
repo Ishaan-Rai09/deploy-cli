@@ -1,0 +1,31 @@
+Metadata-Version: 2.4
+Name: shipfast-cli
+Version: 0.1.0
+Summary: CLI-first deployment tool for Python web apps
+Author: ShipFast
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: typer>=0.12.0
+Requires-Dist: rich>=13.7.0
+Requires-Dist: requests>=2.32.0
+Requires-Dist: gitpython>=3.1.43
+Requires-Dist: keyring>=25.2.1
+
+# ShipFast CLI
+
+ShipFast CLI deploys FastAPI and Flask applications with one command.
+
+## Install
+
+```bash
+pip install -e .
+```
+
+## Commands
+
+```bash
+shipfast login
+shipfast deploy
+shipfast logs <deployment-id>
+shipfast status <deployment-id>
+```

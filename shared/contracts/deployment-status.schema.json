@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeploymentStatus",
+  "type": "object",
+  "properties": {
+    "id": {"type": "string"},
+    "status": {"type": "string"},
+    "public_url": {"type": ["string", "null"]}
+  },
+  "required": ["id", "status"]
+}

@@ -22,8 +22,20 @@ class ApiClient:
 
     def start_oauth(self) -> dict[str, Any]:
         response = requests.post(
-            f"{self.settings.api_url}/v1/auth/github/start", headers=self._headers, timeout=15
+            f"{self.settings.api_url}/v1/auth/github/device/start", headers=self._headers, timeout=15
         )
+        response.raise_for_status()
+        return response.json()
+
+    def poll_oauth(self, device_code: str) -> dict[str, Any]:
+        response = requests.post(
+            f"{self.settings.api_url}/v1/auth/github/device/poll",
+            headers=self._headers,
+            json={"device_code": device_code},
+            timeout=20,
+        )
+        if response.status_code == 428:
+            return {"pending": True, "detail": response.json().get("detail", "authorization_pending")}
         response.raise_for_status()
         return response.json()
 

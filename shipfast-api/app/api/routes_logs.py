@@ -15,9 +15,9 @@ router = APIRouter(
 
 
 @router.get("/{deployment_id}/logs", response_model=DeploymentLogsResponse)
-def logs(deployment_id: str, user: dict[str, str] = Depends(current_user)) -> DeploymentLogsResponse:
+def logs(deployment_id: str, user: dict[str, str | int] = Depends(current_user)) -> DeploymentLogsResponse:
     validate_deployment_id(deployment_id)
     deployment = get_deployment(deployment_id)
-    if not deployment or deployment.owner_id != user["id"]:
+    if not deployment or str(deployment["owner_id"]) != str(user["sub"]):
         raise HTTPException(status_code=404, detail="Deployment not found")
     return DeploymentLogsResponse(id=deployment_id, lines=get_logs(deployment_id))

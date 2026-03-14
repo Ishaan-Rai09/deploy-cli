@@ -22,7 +22,7 @@ async def create(
     archive: UploadFile = File(...),
     framework: str = Form(...),
     dependency_file: str = Form(...),
-    user: dict[str, str] = Depends(current_user),
+    user: dict[str, str | int] = Depends(current_user),
 ) -> DeploymentResponse:
     validate_framework(framework, settings.allowed_frameworks)
 
@@ -33,15 +33,23 @@ async def create(
     archive_path.write_bytes(content)
 
     deployment = create_deployment(
-        owner_id=user["id"], framework=framework, dependency_file=dependency_file, archive_path=archive_path
+        owner_id=str(user["sub"]), framework=framework, dependency_file=dependency_file, archive_path=archive_path
     )
-    return DeploymentResponse(id=deployment.id, status=deployment.status, public_url=deployment.public_url)
+    return DeploymentResponse(
+        id=str(deployment["id"]),
+        status=str(deployment["status"]),
+        public_url=deployment["public_url"],
+    )
 
 
 @router.get("/{deployment_id}", response_model=DeploymentResponse)
-def get(deployment_id: str, user: dict[str, str] = Depends(current_user)) -> DeploymentResponse:
+def get(deployment_id: str, user: dict[str, str | int] = Depends(current_user)) -> DeploymentResponse:
     validate_deployment_id(deployment_id)
     deployment = get_deployment(deployment_id)
-    if not deployment or deployment.owner_id != user["id"]:
+    if not deployment or str(deployment["owner_id"]) != str(user["sub"]):
         raise HTTPException(status_code=404, detail="Deployment not found")
-    return DeploymentResponse(id=deployment.id, status=deployment.status, public_url=deployment.public_url)
+    return DeploymentResponse(
+        id=str(deployment["id"]),
+        status=str(deployment["status"]),
+        public_url=deployment["public_url"],
+    )

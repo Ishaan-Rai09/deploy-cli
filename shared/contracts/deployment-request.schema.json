@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeploymentRequest",
+  "type": "object",
+  "properties": {
+    "framework": {"type": "string", "enum": ["fastapi", "flask"]},
+    "dependency_file": {"type": "string"}
+  },
+  "required": ["framework", "dependency_file"]
+}
