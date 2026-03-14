@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+testpaths = ["shipfast-cli/tests", "shipfast-api/tests"]
+pythonpath = ["shipfast-cli", "shipfast-api"]
+
+[tool.ruff]
+line-length = 100

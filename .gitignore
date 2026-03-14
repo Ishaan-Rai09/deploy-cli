@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.venv/
+.env
+.shipfast-data/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.tar.gz

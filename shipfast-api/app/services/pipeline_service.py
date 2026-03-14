@@ -1,0 +1,16 @@
+from __future__ import annotations
+
+import shutil
+import tarfile
+from pathlib import Path
+
+
+def extract_archive(archive_path: Path, target_dir: Path) -> None:
+    target_dir.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive_path, "r:gz") as archive:
+        archive.extractall(target_dir)
+
+
+def cleanup_directory(path: Path) -> None:
+    if path.exists():
+        shutil.rmtree(path)

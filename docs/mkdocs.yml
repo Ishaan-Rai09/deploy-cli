@@ -1,0 +1,11 @@
+site_name: ShipFast Docs
+nav:
+  - Home: docs/index.md
+  - Installation: docs/installation.md
+  - Quickstart: docs/quickstart.md
+  - CLI Login: docs/cli/login.md
+  - CLI Deploy: docs/cli/deploy.md
+  - CLI Logs: docs/cli/logs.md
+  - CLI Status: docs/cli/status.md
+  - Security: docs/security.md
+  - FAQ: docs/faq.md

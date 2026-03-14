@@ -1,0 +1,5 @@
+name: ShipFast Deploy
+description: Deploy Python app to free-tier target
+runs:
+  using: docker
+  image: Dockerfile
